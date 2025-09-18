@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      scroll-behavior: smooth; /* smooth scroll effect */
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #111;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #ff4f8b !important;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+      margin: 0 5px;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ff4f8b !important;
+    }
+
+    /* Para di matakpan ng navbar yung sections */
+    html {
+      scroll-padding-top: 80px;
+    }
+
+    /* Header */
+    .header-section {
+      background: url('https://png.pngtree.com/thumb_back/fh260/background/20250225/pngtree-a-light-colored-watercolor-work-image_16959128.jpg');
+      padding: 100px 20px 60px;
+      text-align: center;
+      position: relative;
+    }
+    .header-section h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #111;
+    }
+    .header-section h1 span {
+      color: #ff4f8b;
+    }
+    .header-img {
+      width: 120px;
+      border-radius: 50%;
+      border: 5px solid #ff4f8b;
+      margin-bottom: 15px;
+    }
+    .sub-title {
+      background: #ff4f8b;
+      display: inline-block;
+      padding: 6px 14px;
+      color: #fff;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    /* About */
+    .about {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px auto;
+      max-width: 900px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    .about h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: #ff4f8b;
+    }
+
+    /* Skills & Languages */
+    .skills, .languages {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    .skills h3, .languages h3 {
+      font-weight: bold;
+      color: #111;
+      margin-bottom: 15px;
+    }
+
+    /* Skill Icons */
+    .skill-icon {
+      width: 60px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .skill-item {
+      margin-bottom: 20px;
+    }
+
+    /* Hover effects per skill */
+    .skill-html:hover .skill-icon {
+      transform: scale(1.2);
+      filter: drop-shadow(0px 0px 10px rgba(255, 102, 0, 0.7)); /* Orange */
+    }
+    .skill-css:hover .skill-icon {
+      transform: scale(1.2);
+      filter: drop-shadow(0px 0px 10px rgba(0, 123, 255, 0.7)); /* Blue */
+    }
+    .skill-java:hover .skill-icon {
+      transform: scale(1.2);
+      filter: drop-shadow(0px 0px 10px rgba(244, 67, 54, 0.7)); /* Red */
+    }
+    .skill-bootstrap:hover .skill-icon {
+      transform: scale(1.2);
+      filter: drop-shadow(0px 0px 10px rgba(111, 66, 193, 0.7)); /* Purple */
+    }
+    .skill-github:hover .skill-icon {
+      transform: scale(1.2);
+      filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.7)); /* Black */
+    }
+
+    /* Experience */
+    .experience {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 30px auto;
+      max-width: 900px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    .experience h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: #ff4f8b;
+      margin-bottom: 20px;
+    }
+    .exp-item {
+      border-left: 4px solid #ff4f8b;
+      padding-left: 15px;
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    /* Project cards */
+    .project-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .project-card:hover {
+      border-color: #ff4f8b;
+      box-shadow: 0 6px 15px rgba(255,79,139,0.3);
+      transform: translateY(-5px);
+    }
+    .project-card.active {
+      border-color: #ff4f8b;
+      background: #fff0f6;
+      box-shadow: 0 6px 20px rgba(255,79,139,0.5);
+    }
+
+    /* Tap overlay */
+    #tap-screen {
+      position: fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: url('https://png.pngtree.com/thumb_back/fh260/background/20250225/pngtree-a-light-colored-watercolor-work-image_16959128.jpg') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      z-index:9999;
+      transition: background 0.5s ease-in-out;
+    }
+    #tap-screen h1, #tap-screen p {
+      color: white;
+      text-align: center;
+      text-shadow: 2px 2px 5px black;
+    }
+    #tap-screen h1 {
+      font-size: 3rem;
+    }
+    #tap-screen p {
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tap Intro Overlay -->
+  <div id="tap-screen">
+    <h1> <img src="https://scontent.fmnl17-1.fna.fbcdn.net/v/t39.30808-1/485421123_1806923246539618_6236066721517395458_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=101&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeGFN9EVZV9YYIPIoHQ1qWY9Bmd7zRO0UF8GZ3vNE7RQX3_XEvMHvr5m_1DTLiuwwk18KjwlL4KTRYqVTsh91luY&_nc_ohc=KGdXA_2hWycQ7kNvwGOHdB_&_nc_oc=AdlANmwR5xRhRbv2oGkAGWE3-yhtbtGJ8hV0hQsyY0E7TpIgmZyp-zXtmyjOZbgOgSc&_nc_zt=24&_nc_ht=scontent.fmnl17-1.fna&_nc_gid=_76djiKApeGzFYlsFjh3rw&oh=00_AfYt-koOKdDwuoNeLDD6IB5HGTjj3PP6aN1w7f9oqoHF1g&oe=68D0610D" alt="Profile" class="header-img">
+    <div class="sub-title">Hello! I'm</div>
+    <h1><span>Untalan, Princess Althea</span></h1>
+    <h1> Mae Sanchez</h1>
+    <p>Want to know more about my skills? Dive into my portfolio!</p>
+  </div>
+
+  <!-- New Navbar (fixed top) -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="header-section" class="about container">
+    <img src="https://scontent.fmnl17-1.fna.fbcdn.net/v/t39.30808-1/485421123_1806923246539618_6236066721517395458_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=101&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeGFN9EVZV9YYIPIoHQ1qWY9Bmd7zRO0UF8GZ3vNE7RQX3_XEvMHvr5m_1DTLiuwwk18KjwlL4KTRYqVTsh91luY&_nc_ohc=KGdXA_2hWycQ7kNvwGOHdB_&_nc_oc=AdlANmwR5xRhRbv2oGkAGWE3-yhtbtGJ8hV0hQsyY0E7TpIgmZyp-zXtmyjOZbgOgSc&_nc_zt=24&_nc_ht=scontent.fmnl17-1.fna&_nc_gid=_76djiKApeGzFYlsFjh3rw&oh=00_AfYt-koOKdDwuoNeLDD6IB5HGTjj3PP6aN1w7f9oqoHF1g&oe=68D0610D" alt="Profile" class="header-img">
+    <div class="sub-title">Hello! I'm</div>
+    <h1><span>Untalan, Princess Althea</span></h1>
+    <h1> Mae Sanchez</h1>
+  </section>
+
+  <!-- About -->
+<section id="about" class="about container py-5">
+  <div class="row align-items-center">
+    <!-- Text Section -->
+    <div class="col-md-8">
+      <h2>Hi, it's me Thea</h2>
+      <p>
+        I’m a 21-year-old web development student from Rosario, Batangas, currently in my 3rd year taking up BS Information Technology major in Networking Technology. I love creating websites and applications that are both useful and enjoyable to use, and I’m always eager to learn new technologies and stay updated with the latest trends in the IT world. I enjoy working with people, solving problems, and transforming creative ideas into real projects. As I continue to grow in this field, I am also exploring cybersecurity, aiming to build a future where I can contribute to making the digital world both innovative and secure.
+      </p>
+    </div>
+    <!-- Image Section -->
+    <div class="col-md-4 text-center">
+      <img src="https://scontent.fmnl17-8.fna.fbcdn.net/v/t39.30808-6/475743287_1768833227015287_5985644153916488180_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHPw_eKUJAYGy36cZADeqCztqy_hu0uslC2rL-G7S6yULgk7wLC1Ifgh7wDp0AJpG8SK2Gprk8uO7rNYjsRf2ju&_nc_ohc=bze2MtmBbh0Q7kNvwGpw5ga&_nc_oc=AdnHL_r7tAqnpc6WThGktZltiKwJKstBAmp1AJb6mu2I3tGbMh2ZwECd0CWgj75nSTo&_nc_zt=23&_nc_ht=scontent.fmnl17-8.fna&_nc_gid=XRkGOMnA_5R3J4mW3rL2iA&oh=00_AfbJ1FF2WuxkRmvVUahT0z1n12cej39NoSQ0lSZOMA-8Yw&oe=68D0A027" alt="Profile Picture" class="img-fluid rounded-circle shadow">
+    </div>
+  </div>
+</section>
+
+
+ <!-- Skills -->
+<div class="container my-5" id="skills">
+  <h3 class="text-center mb-4"><i class="fas fa-lightbulb"></i> Skills</h3>
+  <div class="row g-4">
+    
+    <!-- Box 1: Technical Skills -->
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white h-100">
+        <h4 class="text-center">💻 Technical Skills</h4>
+
+        <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="20"> HTML/CSS</p>
+        <div class="progress mb-3">
+          <div class="progress-bar bg-info" style="width: 65%;">65%</div>
+        </div>
+
+        <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="20"> JavaScript</p>
+        <div class="progress mb-3">
+          <div class="progress-bar bg-warning text-dark" style="width: 50%;">50%</div>
+        </div>
+
+        <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="20"> Java</p>
+        <div class="progress mb-3">
+          <div class="progress-bar bg-danger" style="width: 35%;">35%</div>
+        </div>
+
+        <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="20"> Python</p>
+        <div class="progress mb-3">
+          <div class="progress-bar bg-success" style="width: 18%;">18%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box 2: Tools & Technologies -->
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white h-100">
+        <h4 class="text-center">🛠 Tools & Technologies</h4>
+        <ul class="list-unstyled">
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="20"> Git & GitHub</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" width="20"> Bootstrap</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" width="20"> VS Code</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="20"> MySQL</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="20"> Figma</li>
+          <li>🌐 REST APIs</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Box 3: Other Skills -->
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white h-100">
+        <h4 class="text-center">✨ Other Skills</h4>
+        <ul class="list-unstyled">
+          <li>🤝 Teamwork & Collaboration</li>
+          <li>🧩 Problem-Solving & Critical Thinking</li>
+          <li>🎨 Creativity & Innovation</li>
+          <li>⏳ Adaptability & Time Management</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Projects -->
+<section id="projects" class="projects container my-5">
+  <h2 class="text-center mb-4" style="color:#ff4f8b; font-family:'Caveat', cursive; font-size:2rem;">
+    Projects
+  </h2>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="project-card p1">
+        <h3>01</h3>
+        <p><b>Music Manager</b></p>
+        <p>"I developed a Music Manager application in C++ that helps users organize their music collection. You can add songs, search by title or artist, and create playlists to keep everything organized. This project was a great way to practice working with structs, file handling, and managing data efficiently."</p>
+        <p>Languages & Tools: C++, Terminal/Console.</p>
+      </div>
+    </div>
+   <div class="col-md-6">
+      <div class="project-card p3">
+        <h3>03</h3>
+        <p><p>Donation Web</b></p>
+         <p>"I contributed to a web-based donation platform by creating detailed documentation to guide users and administrators through the system. While developers built the full-stack functionality, I focused on explaining features clearly and ensuring the platform is easy to understand and use."</p>
+        <p>Languages & Tools: PHP, HTML, CSS, JavaScript, MySQL</p>
+      </div>
+    </div>
+     <div class="col-md-6">
+      <div class="project-card p2">
+        <h3>02</h3>
+        <p><b>Scholarly Exchange:</b> A School Assistance Forum and Hub</p>
+        <p>"I developed a web-based platform called Scholarly Exchange, designed to serve as a forum and resource hub for students seeking academic assistance. The platform allows users to ask questions, share resources, and collaborate on learning, while administrators can monitor activity and manage content. This project was a valuable experience in creating an interactive, user-focused web application and understanding how front-end and back-end elements work together to support a real-world educational tool."</p>
+        <p><b>Languages & Frameworks:</b> PHP, HTML, CSS, JavaScript, MySQL</p>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div class="project-card p4">
+        <h3>04</h3>
+        <p>A Reward-Driven Smart Recycling System with RFID User Identification and IoT-Based Monitoring</p>
+        <p>We are developing a smart recycling system that will use RFID technology to identify users and IoT sensors to monitor recycling activity in real time. The platform is designed to reward users based on their participation, promoting responsible recycling habits. Through this project, we aim to gain hands-on experience in integrating hardware with software, managing real-time data, and creating a practical solution for environmental sustainability."</p>
+        <p>Languages & Frameworks/Tools: C++, Arduino, IoT Sensors, RFID Technology.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Experience -->
+  <section id="experience" class="experience">
+    <h2>CERTIFICATIONS AND TRAINING</h2>
+    <div class="exp-item">
+      <h5>SCRATCHLOGIC: UNRAVELING THE SECRETS OF PROGRAMMING
+          Batangas State University - Lipa Campus
+          SEPTEMBER 15. 2023</h5>
+    </div>
+    <div class="exp-item">
+      <h5>TECHSYNERGY:NAVIGATING THE DIGITAL LANDSCAPE 2023 - CONNECTING CONCEPTS,
+          BRIDGING TECHNOLOGIES
+          Batangas State University - Lipa Campus
+          DECEMBER 4, 2023</h5>
+    </div>
+    <div class="exp-item">
+      <h5>BITCON 2024 NAVIGATING THE FUTURE OF TECHNOLOGY: INTEGRATION, INNOVATION, AND SECURITY
+          Lipa Academy for Sports. Culture and Arts Convention Center. Dagatan, Lipa City
+          APRIL 6, 2024</h5>
+    </div>
+    <div class="exp-item">
+      <h5>DATABIZ CONFERENCE 2024: EQUIPPING TOMORROW'S INNOVATORS WITH DATA SCIENCE, AI AND BUSINESS ANALYTICS
+          Lipa Academy for Sports. Culture and Arts Convention Center. Dagatan. Lipa City
+          NOVEMBER 9, 2024</h5>
+    </div>
+  </section>
+
+    <!-- Contact -->
+  <section id="contact" class="contact-section container my-5">
+    <h2 class="text-center mb-4" style="color:#ff4f8b; font-family:'Caveat', cursive; font-size:2rem;">
+      Get in Touch
+    </h2>
+    <div class="row">
+      
+      <!-- Contact Info -->
+      <div class="col-md-5">
+        <div class="contact-info p-4 shadow rounded bg-white">
+          <h3 style="color:#ff4f8b;">Contact Information</h3>
+          <p><i class="fas fa-envelope"></i> untalanalthea8@email.com</p>
+          <p><i class="fas fa-phone"></i> +63 930 108 0789</p>
+          <p><i class="fas fa-map-marker-alt"></i> Rosario, Batangas, Philippines</p>
+          <div class="social-icons mt-3">
+            <a href="#" class="me-2"><i class="fab fa-github"></i></a>
+            <a href="#" class="me-2"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-md-7">
+        <div class="bg-white p-4 rounded shadow">
+          <form>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Your Name">
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control" placeholder="Your Email">
+            </div>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Subject">
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control" rows="5" placeholder="Your Message"></textarea>
+            </div>
+            <button type="submit" class="btn w-100" style="background:#ff4f8b; color:white;">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Tap overlay
+    const tapScreen = document.getElementById("tap-screen");
+    tapScreen.addEventListener("click", () => {
+      tapScreen.style.background = "url('https://png.pngtree.com/thumb_back/fh260/background/20250225/pngtree-a-light-colored-watercolor-work-image_16959128.jpg') center/cover no-repeat";
+      setTimeout(() => {
+        tapScreen.style.display = "none";
+      }, 1000);
+    });
+
+    // Highlight active nav link on scroll
+    const sections = document.querySelectorAll("section, footer");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+
+    // Project card active toggle
+    document.querySelectorAll(".project-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".project-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
